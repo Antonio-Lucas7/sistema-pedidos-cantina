@@ -291,15 +291,19 @@ function Cantina() {
               </select>
             </div>
 
+
             <div className="campo-pedido">
               <label htmlFor="quantidade">Quantidade</label>
-
+                    
               <input
                 id="quantidade"
                 type="number"
                 min="1"
                 step="1"
-                value={quantidade}
+                value={quantidade === 0 ? "" : quantidade}
+                onFocus={(evento) => {
+                  evento.currentTarget.select();
+                }}
                 onChange={(evento) => {
                   const valor = evento.target.value;
                 
