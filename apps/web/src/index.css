@@ -1,16 +1,23 @@
 
+/* ========================================
+   VARIÁVEIS GLOBAIS — TEMA CLARO
+======================================== */
+
 :root {
+  /* Tipografia */
   font-family: "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
+  /* Cores principais */
   --bg: #fffaf5;
   --surface: #ffffff;
   --text: #776d65;
   --text-h: #302820;
   --border: #eee5dc;
 
+  /* Cor de destaque */
   --accent: #d97732;
   --accent-bg: #fff0e4;
 
@@ -18,6 +25,10 @@
   background: var(--bg);
   color-scheme: light;
 }
+
+/* ========================================
+   TEMA ESCURO
+======================================== */
 
 :root[data-theme="dark"] {
   --bg: #1e1b19;
@@ -32,20 +43,28 @@
   color-scheme: dark;
 }
 
+/* ========================================
+   CONFIGURAÇÕES GLOBAIS
+======================================== */
+
+/* Mantém dimensões previsíveis dos elementos. */
 * {
   box-sizing: border-box;
 }
 
+/* Configuração básica da página. */
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
 }
 
+/* Padroniza a tipografia dos botões. */
 button {
   font: inherit;
 }
 
+/* Remove margens superiores padrão dos textos. */
 h1,
 h2,
 h3,
@@ -53,6 +72,7 @@ p {
   margin-top: 0;
 }
 
+/* Garante que a aplicação ocupe a altura da tela. */
 #root {
   min-height: 100vh;
 }
