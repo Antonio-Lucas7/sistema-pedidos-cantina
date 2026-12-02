@@ -21,6 +21,44 @@ function comTotal(linha: Linha): PedidoDetalhado {
 
 // GET /api/pedidos  ou  /api/pedidos?situacao=pronto
 export function listar(req: BunRequest) {
+  const parametros = new URL(req.url).searchParams;
+  const situacao = parametros.get("situacao");
+  const pagina = Number(parametros.get("page") || 1);
+  const limite = Number(parametros.get("limit") || 10);
+
+  if (situacao && !SITUACOES.includes(situacao as any)) {
+    return erro("Situação inválida.");
+  }
+
+  if (!Number.isInteger(pagina) || pagina < 1) {
+    return erro("Página inválida.");
+  }
+
+  if (!Number.isInteger(limite) || limite < 1 || limite > 50) {
+    return erro("Limite de pedidos inválido.");
+  }
+
+  const filtro = situacao ? " WHERE situacao = ?" : "";
+  const valores = situacao ? [situacao] : [];
+  const total = banco
+    .query(`SELECT COUNT(*) AS total FROM pedidos${filtro}`)
+    .get(...valores) as { total: number };
+
+  const linhas = banco
+    .query(`${SELECT_PEDIDOS}${situacao ? " WHERE p.situacao = ?" : ""}
+      ORDER BY p.id DESC LIMIT ? OFFSET ?`)
+    .all(...valores, limite, (pagina - 1) * limite) as Linha[];
+
+  return Response.json({
+    pedidos: linhas.map(comTotal),
+    pagina,
+    limite,
+    total: total.total,
+    totalPaginas: Math.ceil(total.total / limite),
+  });
+}
+
+/*export function listar(req: BunRequest) {
   const situacao = new URL(req.url).searchParams.get("situacao");
 
   if (situacao && !SITUACOES.includes(situacao as any)) {
@@ -43,7 +81,7 @@ export async function criar(req: BunRequest) {
   const item = banco.query("SELECT * FROM itens WHERE id = ?").get(dados.item_id) as Item | null;
   if (!item) return erro("Item não encontrado.", 404);
 
-  // Copia o preço atual do item para dentro do pedido
+  Copia o preço atual do item para dentro do pedido
   const resultado = banco
     .query(`INSERT INTO pedidos (item_id, quantidade, data, preco_unitario_centavos)
             VALUES (?, ?, ?, ?)`)
@@ -54,6 +92,7 @@ export async function criar(req: BunRequest) {
     .get(resultado.lastInsertRowid) as Linha;
   return Response.json(comTotal(criado), { status: 201 });
 }
+*/
 
 // PUT /api/pedidos/:id/avancar  (recebido → em preparo → pronto)
 export function avancar(req: BunRequest<"/api/pedidos/:id/avancar">) {

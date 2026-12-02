@@ -25,6 +25,11 @@ const etapas: Record<Situacao, { numero: number; nome: string; acao: string }> =
     nome: "Pronto",
     acao: "",
   },
+    cancelado: {
+    numero: 0,
+    nome: "Cancelado",
+    acao: "",
+  },
 };
 
 function PedidoCartao({ pedido, onAvancar }: PedidoCartaoProps) {

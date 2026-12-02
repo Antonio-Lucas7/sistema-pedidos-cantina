@@ -1,4 +1,4 @@
-export type Situacao = "recebido" | "em preparo" | "pronto";
+export type Situacao = "recebido" | "em preparo" | "pronto" | "cancelado";
 
 export type Item = { id: number; nome: string; preco_centavos: number };
 

@@ -59,13 +59,13 @@ function FormularioPedido({
 
         <input
           id="quantidade"
-          type="number"
+          type="text"
+          inputMode="numeric"
           min="1"
-          step="1"
           value={quantidade === 0 ? "" : quantidade}
           onFocus={(evento) => evento.currentTarget.select()}
           onChange={(evento) => {
-            const valor = evento.target.value;
+            const valor = evento.target.value.replace(/\D/g, "");
             onQuantidadeChange(valor === "" ? 0 : Number(valor));
           }}
           onBlur={onQuantidadeBlur}

@@ -57,7 +57,14 @@ function FormularioAtualizarPreco({
           inputMode="decimal"
           placeholder="Ex.: 8,50"
           value={novoPreco}
-          onChange={(evento) => onNovoPrecoChange(evento.target.value)}
+          onChange={(evento) => {
+            const valor = evento.target.value.replace(/[^\d,.]/g, "");
+            const separadores = valor.match(/[,.]/g) || [];
+                    
+            if (separadores.length <= 1) {
+              onNovoPrecoChange(valor);
+            }
+          }}
           disabled={atualizandoPreco}
         />
       </div>

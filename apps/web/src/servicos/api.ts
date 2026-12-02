@@ -33,14 +33,29 @@ export function listarItens(): Promise<Item[]> {
 }
 
 // Busca os pedidos, com possibilidade de filtrar pela situação
+
+type RespostaPedidos = {
+  pedidos: PedidoDetalhado[];
+  pagina: number;
+  limite: number;
+  total: number;
+  totalPaginas: number;
+};
+
+// Busca pedidos com filtro e paginação
 export function listarPedidos(
   situacao?: string,
-): Promise<PedidoDetalhado[]> {
-  const filtro = situacao
-    ? `?situacao=${encodeURIComponent(situacao)}`
-    : "";
+  pagina = 1,
+  limite = 6,
+): Promise<RespostaPedidos> {
+  const parametros = new URLSearchParams({
+    page: String(pagina),
+    limit: String(limite),
+  });
 
-  return requisicao<PedidoDetalhado[]>(`/pedidos${filtro}`);
+  if (situacao) parametros.set("situacao", situacao);
+
+  return requisicao<RespostaPedidos>(`/pedidos?${parametros}`);
 }
 
 // Registra um novo pedido

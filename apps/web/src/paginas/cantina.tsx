@@ -56,10 +56,10 @@ function Cantina() {
   useEffect(() => {
     let ativo = true;
 
-    listarPedidos(filtroSituacao || undefined)
+    listarPedidos(filtroSituacao || undefined, 1, 3)
       .then((dados) => {
         if (ativo) {
-          setPedidos(dados);
+          setPedidos(dados.pedidos);
           setErroPedidos("");
         }
       })
@@ -284,6 +284,14 @@ function Cantina() {
             onAvancar={handleAvancarPedido}
           />
 
+          <div className="ver-mais-pedidos">
+            <button
+              type="button"
+              onClick={() => window.location.href = "/pedidos"}
+            >
+              Mais Pedidos
+            </button>
+          </div>
 
         <section className="secao-pedido">
           <div className="secao-cabecalho">
