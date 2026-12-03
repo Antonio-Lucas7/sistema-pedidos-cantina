@@ -251,4 +251,4 @@ Os erros sempre voltam no formato `{ "erro": "mensagem amigável" }`. Qualquer f
 
 ## Observação
 
-Como no projeto de referência, não há login nem senha. É um sistema didático e **não deve ser publicado na internet**.
+Como no projeto de referência, não há login nem senha. É um sistema didático e **não irá ser publicado na internet**.
