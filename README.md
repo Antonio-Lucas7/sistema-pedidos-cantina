@@ -2,7 +2,7 @@
 
 Aplicação web para organizar os pedidos do balcão de uma cantina. O atendente escolhe um item do cardápio, informa a quantidade, vê o total em reais e acompanha o pedido até ficar pronto.
 
-Projeto da disciplina **Programação para Sistemas Web**, adaptado do exemplo "Controle Acadêmico" da aula (mesma arquitetura em camadas e mesma stack).
+Projeto da disciplina **Programação para Sistemas Web**.
 
 ## O que o sistema faz
 
