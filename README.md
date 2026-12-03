@@ -4,14 +4,6 @@ Aplicação web para organizar os pedidos do balcão de uma cantina. O atendente
 
 Projeto da disciplina **Programação para Sistemas Web**, adaptado do exemplo "Controle Acadêmico" da aula (mesma arquitetura em camadas e mesma stack).
 
-## Status
-
-| Parte | Situação |
-|---|---|
-| Pacote de tipos (`packages/tipos`) | ✅ Pronto |
-| API (`apps/api`) | ✅ Pronta e testada |
-| Site (`apps/web`) | ✅ Pronto e conectado à API: novo pedido, lista com filtro, avançar situação, alterar preço, cardápio |
-
 ## O que o sistema faz
 
 - Lista o cardápio (nome e preço unitário).
