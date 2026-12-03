@@ -73,7 +73,7 @@ function Pedidos() {
       <Cabecalho dark={dark} onToggleTheme={alternarTema} />
 
       <main className="conteudo">
-        <Introducao />
+        <Introducao mostrarVoltar />
 
         <ListaPedidos
           pedidos={pedidos}

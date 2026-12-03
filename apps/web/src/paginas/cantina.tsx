@@ -26,6 +26,7 @@ import "../App.css";
 function Cantina() {
   // Pedidos.
   const [pedidos, setPedidos] = useState<PedidoDetalhado[]>([]);
+  const [totalPedidos, setTotalPedidos] = useState(0);
   const [filtroSituacao, setFiltroSituacao] = useState("");
   const [carregandoPedidos, setCarregandoPedidos] = useState(true);
   const [erroPedidos, setErroPedidos] = useState("");
@@ -60,6 +61,7 @@ function Cantina() {
       .then((dados) => {
         if (ativo) {
           setPedidos(dados.pedidos);
+          setTotalPedidos(dados.total);
           setErroPedidos("");
         }
       })
@@ -231,12 +233,12 @@ function Cantina() {
       />
 
       <main className="conteudo">
-        <Introducao />
+        <Introducao mostrarPaginaInicial />
 
 
         <Resumo
           totalProdutos={itens.length}
-          totalPedidos={pedidos.length}
+          totalPedidos={totalPedidos}
         />
 
         <section className="secao-pedido">
@@ -276,6 +278,7 @@ function Cantina() {
 
         
           <ListaPedidos
+            mostrarMaisPedidos
             pedidos={pedidos}
             filtroSituacao={filtroSituacao}
             carregando={carregandoPedidos}
@@ -284,14 +287,7 @@ function Cantina() {
             onAvancar={handleAvancarPedido}
           />
 
-          <div className="ver-mais-pedidos">
-            <button
-              type="button"
-              onClick={() => window.location.href = "/pedidos"}
-            >
-              Mais Pedidos
-            </button>
-          </div>
+
 
         <section className="secao-pedido">
           <div className="secao-cabecalho">

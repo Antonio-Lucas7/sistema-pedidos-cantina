@@ -398,6 +398,30 @@
    GERENCIAMENTO DE PEDIDOS
 ========================================= */
 
+.ver-mais-pedidos {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.ver-mais-pedidos a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.ver-mais-pedidos a:hover {
+  opacity: 0.85;
+}
+
 .secao-pedidos {
   margin-bottom: 30px;
   padding: 28px;

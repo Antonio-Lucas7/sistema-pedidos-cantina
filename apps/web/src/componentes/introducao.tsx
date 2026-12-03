@@ -1,12 +1,28 @@
-
 import { Link } from "react-router-dom";
 
-function Introducao() {
+type IntroducaoProps = {
+  mostrarVoltar?: boolean;
+  mostrarPaginaInicial?: boolean;
+};
+
+
+function Introducao({
+  mostrarVoltar = false,
+  mostrarPaginaInicial = false,
+}: IntroducaoProps) {
   return (
     <section className="introducao">
-      <Link to="/" className="botao-voltar">
-        ← Voltar para a página inicial
-      </Link>
+      {mostrarVoltar && (
+        <Link to="/cantina" className="botao-voltar">
+          ← Voltar
+        </Link>
+      )}
+
+      {mostrarPaginaInicial && (
+        <Link to="/" className="botao-voltar">
+          ← Página inicial
+        </Link>
+      )}
 
       <div>
         <span className="etiqueta">PAINEL DE CONTROLE</span>
@@ -16,5 +32,6 @@ function Introducao() {
     </section>
   );
 }
+
 
 export default Introducao;

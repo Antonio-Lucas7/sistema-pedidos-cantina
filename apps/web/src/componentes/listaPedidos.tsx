@@ -1,8 +1,10 @@
 
 import type { PedidoDetalhado } from "@cantina/tipos";
 import PedidoCartao from "./pedidoCartao";
+import { Link } from "react-router-dom";
 
 interface ListaPedidosProps {
+  mostrarMaisPedidos?: boolean;
   pedidos: PedidoDetalhado[];
   filtroSituacao: string;
   carregando: boolean;
@@ -18,6 +20,7 @@ function ListaPedidos({
   erro,
   onFiltroChange,
   onAvancar,
+  mostrarMaisPedidos = false,
 }: ListaPedidosProps) {
   return (
     <section className="secao-pedidos">
@@ -80,6 +83,11 @@ function ListaPedidos({
               onAvancar={onAvancar}
             />
           ))}
+        </div>
+      )}
+      {mostrarMaisPedidos && (
+        <div className="ver-mais-pedidos">
+          <Link to="/pedidos">Mais Pedidos</Link>
         </div>
       )}
     </section>

@@ -1,5 +1,4 @@
 
-import { Link } from "react-router-dom";
 
 type CabecalhoProps = {
   dark: boolean;
@@ -17,10 +16,6 @@ function Cabecalho({ dark, onToggleTheme }: CabecalhoProps) {
           <span>Sistema de Pedidos</span>
         </div>
       </div>
-      <nav className="navegacao">
-        <Link to="/cantina">Início</Link>
-        <Link to="/pedidos">Pedidos</Link>
-      </nav>
       <button
         className="botao-tema"
         onClick={onToggleTheme}
