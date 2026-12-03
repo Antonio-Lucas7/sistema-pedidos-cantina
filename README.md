@@ -118,14 +118,6 @@ n2-trabalho/                        raiz do monorepo
 | `packages/tipos/` | Tipos TypeScript compartilhados (`@cantina/tipos`) | `package.json`, `index.ts` |
 | `node_modules/` | Dependências instaladas (não versionado) | pacotes baixados pelo Bun |
 
-### O que foi apagado (não servia para nada)
-
-| Caminho | Por que não servia |
-|---|---|
-| `src/` (raiz) + `src/assets/` | Pasta `src` solta na raiz, vazia; o código vive em `apps/*` e `packages/*`, e nada a referenciava |
-| `apps/api/src/regras/sistema-pedidos-cantina.code-workspace` | Arquivo de workspace do VS Code dentro da pasta de regras; apontava para um caminho fixo de outra máquina (`.../Users/admde/Downloads/...`) e não afeta o projeto |
-| `apps/web/package-lock.json` | Lockfile do npm dentro de um monorepo Bun que já usa `bun.lock` na raiz; `bun install` não o usa |
-
 ## Arquitetura em camadas
 
 Cada camada só conversa com a de baixo, e cada arquivo tem uma única responsabilidade.
