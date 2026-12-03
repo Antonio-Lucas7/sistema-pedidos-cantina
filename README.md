@@ -10,7 +10,7 @@ Projeto da disciplina **Programação para Sistemas Web**, adaptado do exemplo "
 |---|---|
 | Pacote de tipos (`packages/tipos`) | ✅ Pronto |
 | API (`apps/api`) | ✅ Pronta e testada |
-| Site (`apps/web`) | 🚧 Esqueleto Vite + React + TypeScript criado; telas da cantina ainda não implementadas |
+| Site (`apps/web`) | ✅ Pronto e conectado à API: novo pedido, lista com filtro, avançar situação, alterar preço, cardápio |
 
 ## O que o sistema faz
 
@@ -37,8 +37,9 @@ Todas essas regras ficam em um só lugar: `apps/api/src/regras/pedidos.ts`.
 | **Bun** | Executa TypeScript, instala pacotes, serve a API (`Bun.serve`) e traz o SQLite (`bun:sqlite`) |
 | **TypeScript** | Tipos compartilhados entre API e site |
 | **SQLite** | Banco em um único arquivo (`apps/api/cantina.sqlite`) |
-| **React + Vite** | Site (`apps/web`, esqueleto criado; telas ainda a fazer) |
-| **Tailwind CSS** | Estilos do site (planejado; **ainda não instalado** em `apps/web`) |
+| **React + Vite** | Site (`apps/web`), React 19 + TypeScript, porta 5173 |
+| **React Router** | Rotas do site (`/` página inicial, `/cantina` painel da cantina) |
+| **CSS próprio** | Estilos do site (`index.css`, `App.css`, `inicio.css`; sem Tailwind) |
 
 Sem framework na API e sem ORM: SQL puro, para ver exatamente como cada peça funciona.
 
@@ -70,20 +71,28 @@ n2-trabalho/                        raiz do monorepo
 │   │           ├── conexao.ts      abre apps/api/cantina.sqlite, liga FOREIGN KEYS e cria as tabelas
 │   │           ├── criar-tabelas.ts CREATE TABLE IF NOT EXISTS (itens, pedidos)
 │   │           └── popular.ts      apaga tudo, reinicia ids e insere o cardápio de exemplo
-│   └── web/                        @cantina/web — o site (React + Vite + TypeScript), porta 5173 (esqueleto; telas a fazer)
+│   └── web/                        @cantina/web — o site (React + Vite + TypeScript), porta 5173
 │       ├── package.json            nome, scripts (dev, build, lint, preview) e dependências
 │       ├── .gitignore              ignora node_modules, dist, dist-ssr, *.local, arquivos de editor
 │       ├── index.html              página HTML única; carrega /src/main.tsx
-│       ├── vite.config.ts          configuração do Vite (plugin React)
+│       ├── vite.config.ts          configuração do Vite (plugin React + proxy /api → http://localhost:3333)
 │       ├── eslint.config.js        configuração do ESLint (typescript-eslint, react-hooks, react-refresh)
 │       ├── tsconfig.json           solução TS: referencia tsconfig.app.json e tsconfig.node.json
 │       ├── tsconfig.app.json       TS do código do site (src/, JSX react-jsx, tipos vite/client)
 │       ├── tsconfig.node.json      TS dos arquivos de configuração Node (vite.config.ts)
 │       └── src/                    código-fonte do site
 │           ├── main.tsx            entrada React: createRoot(...).render(<App />) em StrictMode
-│           ├── App.tsx             componente raiz atual (esqueleto: botão de tema claro/escuro + "Hello world")
-│           ├── App.css             estilos do componente App (vazio por enquanto; importado por App.tsx)
-│           └── index.css           estilos globais (variáveis de tema claro/escuro, base, layout)
+│           ├── App.tsx             router (BrowserRouter): / → Inicio, /cantina → Cantina, * → /
+│           ├── App.css             estilos da página da cantina (importado por paginas/cantina.tsx)
+│           ├── index.css           estilos globais (variáveis de tema claro/escuro, base, layout)
+│           ├── paginas/            páginas
+│           │   ├── inicio.tsx      página inicial (apresentação, link para /cantina)
+│           │   ├── inicio.css      estilos da página inicial
+│           │   └── cantina.tsx     painel da cantina: novo pedido, lista+filtro, avançar, alterar preço, cardápio
+│           ├── componentes/        componentes reutilizáveis (FormularioPedido, ListaPedidos, PedidoCartao,
+│           │                       FormularioAtualizarPreco, SecaoCardapio, ProdutoCartao, Resumo, ...)
+│           ├── servicos/           servicos/api.ts: único arquivo que fala com a API (fetch + tratamento de erro)
+│           └── utilitarios/        formatarPreco.ts (centavos → R$ pt-BR) e converterPreco.ts (reais → centavos)
 ├── packages/                       pacotes compartilhados do monorepo (workspace packages/*)
 │   └── tipos/                      @cantina/tipos — tipos TypeScript compartilhados entre API e site
 │       ├── package.json            nome @cantina/tipos, main/types = index.ts
@@ -103,8 +112,8 @@ n2-trabalho/                        raiz do monorepo
 | `apps/api/src/rotas/` | Camada HTTP: rotas, validação de entrada, respostas e erros | `ajudantes.ts`, `itens.ts`, `pedidos.ts` |
 | `apps/api/src/regras/` | Camada de regras de negócio puras (sem HTTP/SQL) | `pedidos.ts` |
 | `apps/api/src/banco/` | Camada de dados SQLite | `conexao.ts`, `criar-tabelas.ts`, `popular.ts` |
-| `apps/web/` | Site (`@cantina/web`, React + Vite + TS), porta 5173; esqueleto, telas a fazer | `package.json`, `.gitignore`, `index.html`, `vite.config.ts`, `eslint.config.js`, `tsconfig*.json`, `src/`, `node_modules/` |
-| `apps/web/src/` | Código-fonte do site | `main.tsx`, `App.tsx`, `App.css`, `index.css` |
+| `apps/web/` | Site (`@cantina/web`, React + Vite + TS), porta 5173; conversa com a API via proxy `/api` | `package.json`, `.gitignore`, `index.html`, `vite.config.ts`, `eslint.config.js`, `tsconfig*.json`, `src/`, `node_modules/` |
+| `apps/web/src/` | Código-fonte do site | `main.tsx`, `App.tsx`, `App.css`, `index.css`, `paginas/`, `componentes/`, `servicos/`, `utilitarios/` |
 | `packages/` | Agrupa pacotes compartilhados (workspace `packages/*`) | `packages/tipos/` |
 | `packages/tipos/` | Tipos TypeScript compartilhados (`@cantina/tipos`) | `package.json`, `index.ts` |
 | `node_modules/` | Dependências instaladas (não versionado) | pacotes baixados pelo Bun |
@@ -139,7 +148,7 @@ Cada camada só conversa com a de baixo, e cada arquivo tem uma única responsab
 
 - Mudou uma regra (ex.: novas situações)? Só `regras/`.
 - Mudou uma tabela? `banco/` e as rotas que a usam.
-- O pacote `packages/tipos` é importado pela API (e deve ser reusado pelo site; hoje `apps/web` ainda não importa nada dele), então os dois concordam sobre o formato dos dados.
+- O pacote `packages/tipos` é importado pela API **e** pelo site, então os dois concordam sobre o formato dos dados.
 
 ## Modelo de dados
 
@@ -182,7 +191,7 @@ Para zerar o banco: apague `apps/api/cantina.sqlite` e rode `bun run banco:popul
 
 Cardápio de exemplo: Sanduíche (R$ 8,50), Coxinha (R$ 7,00), Suco (R$ 6,00) e Refrigerante (R$ 5,50).
 
-O site (`apps/web`) tem seus próprios scripts: `bun run --filter @cantina/web dev` (porta 5173), `build`, `lint` e `preview`. Hoje ele sobe apenas um esqueleto (tema claro/escuro + "Hello world"), sem conversar com a API.
+O site (`apps/web`) tem seus próprios scripts: `bun run --filter @cantina/web dev` (porta 5173), `build`, `lint` e `preview`. Ele conversa com a API em `/api/...`; em desenvolvimento o Vite faz proxy para `http://localhost:3333`, então a API precisa estar rodando. Abra `http://localhost:5173/cantina` para o painel da cantina.
 
 ## Endpoints da API
 
@@ -252,18 +261,16 @@ Invoke-RestMethod -Method Put -Uri http://localhost:3333/api/pedidos/1/avancar
 Invoke-RestMethod -Uri "http://localhost:3333/api/pedidos?situacao=pronto"
 ```
 
-## Site (a fazer)
+## Site
 
-`apps/web` já existe como esqueleto **Vite + React + TypeScript** (scaffold), mas as telas da cantina ainda não foram implementadas. Plano, seguindo o mesmo padrão do projeto de referência:
+`apps/web` é uma aplicação **Vite + React + TypeScript**, com **React Router** e CSS próprio (sem Tailwind):
 
-- Proxy `/api` → `http://localhost:3333` no `vite.config.ts` (o site chama `/api/...` sem se preocupar com porta nem CORS). Hoje **não** há proxy configurado.
-- **Tailwind CSS**: estilização. Hoje **não** está instalado.
-- `src/servicos/api.ts`: único arquivo que conversa com a API (e trata os erros). Hoje **não** existe.
-- Tela de **novo pedido**: escolher item, informar quantidade e ver o total em reais.
-- Tela de **lista de pedidos**: filtro por situação e botão para avançar a situação.
-- **Formulário de preço**: altera o preço de um item.
-- Conversão de moeda: reais → centavos ao enviar (`Math.round(reais * 100)`) e centavos → reais ao exibir (`centavos / 100`).
-- Reusar os tipos de `@cantina/tipos` (`Item`, `PedidoDetalhado`, `NovoPedido`, `Situacao`).
+- **Rotas** (`App.tsx`): `/` página inicial (`paginas/inicio.tsx`); `/cantina` painel (`paginas/cantina.tsx`); qualquer outra rota volta para `/`.
+- **Proxy `/api` → `http://localhost:3333`** no `vite.config.ts`; o site chama `/api/...` sem se preocupar com porta nem CORS.
+- **`src/servicos/api.ts`**: único arquivo que conversa com a API (`fetch`, `Content-Type: application/json`, lança `Error` com a mensagem `erro` da API).
+- **Tela `/cantina`**: novo pedido (escolher item + quantidade, **total em reais** ao vivo, quantidade inteira ≥ 1); lista de pedidos com **filtro por situação** e botão para **avançar** (`recebido` → `em preparo` → `pronto`); **formulário de preço** para alterar o preço de um item; seção de **cardápio**; resumo; tema claro/escuro.
+- **Conversão de moeda**: reais → centavos ao enviar (`converterPrecoParaCentavos`, `Math.round(reais * 100)`; aceita `8,50` e `8.50`) e centavos → reais ao exibir (`formatarPreco`, pt-BR `R$ 25,50`).
+- **Tipos** de `@cantina/tipos` reusados (`Item`, `Pedido`, `PedidoDetalhado`, `NovoPedido`, `Situacao`).
 
 ## Documentação extra
 

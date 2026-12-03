@@ -9,7 +9,10 @@ export function validarQuantidade(quantidade: unknown): string | null {
   return null;
 }
 
-export function calcularTotal(quantidade: number, precoUnitarioCentavos: number): number {
+export function calcularTotal(
+  quantidade: number,
+  precoUnitarioCentavos: number,
+): number {
   return quantidade * precoUnitarioCentavos;
 }
 
