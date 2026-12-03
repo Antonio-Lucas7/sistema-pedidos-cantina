@@ -224,35 +224,6 @@ Base: `http://localhost:3333/api`
 
 Os erros sempre voltam no formato `{ "erro": "mensagem amigável" }`. Qualquer falha inesperada é capturada pela função `error()` do `index.ts`, que traduz as mensagens técnicas do SQLite.
 
-## Roteiro de teste (do enunciado)
-
-Com a API ligada (`bun run dev:api`), em **outro terminal** (PowerShell):
-
-```powershell
-# 1. Zero unidades: deve ser recusado (400)
-try {
-  Invoke-RestMethod -Method Post -Uri http://localhost:3333/api/pedidos `
-    -ContentType "application/json" -Body '{"item_id":1,"quantidade":0}'
-} catch { $_.ErrorDetails.Message }
-
-# 2. Três sanduíches a R$ 8,50: total_centavos deve ser 2550 (R$ 25,50)
-Invoke-RestMethod -Method Post -Uri http://localhost:3333/api/pedidos `
-  -ContentType "application/json" -Body '{"item_id":1,"quantidade":3}'
-
-# 3. Altera o preço do sanduíche para R$ 9,50
-Invoke-RestMethod -Method Put -Uri http://localhost:3333/api/itens/1 `
-  -ContentType "application/json" -Body '{"preco_centavos":950}'
-
-# 4. O pedido antigo deve continuar com total 2550
-Invoke-RestMethod -Uri http://localhost:3333/api/pedidos
-
-# 5. Avança a situação (recebido → em preparo → pronto); a terceira chamada é recusada
-Invoke-RestMethod -Method Put -Uri http://localhost:3333/api/pedidos/1/avancar
-
-# 6. Filtro por situação
-Invoke-RestMethod -Uri "http://localhost:3333/api/pedidos?situacao=pronto"
-```
-
 ## Site
 
 `apps/web` é uma aplicação **Vite + React + TypeScript**, com **React Router** e CSS próprio (sem Tailwind):
